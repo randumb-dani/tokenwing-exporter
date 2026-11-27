@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TokenWing Export Console</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="shell">
+        <!-- ============ Sidebar ============ -->
+        <aside class="sidebar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h9" /><path d="M4 12h13" /><path d="M4 18h7" />
+              </svg>
+            </span>
+            <div>
+              <div class="brand-name">TokenWing</div>
+              <div class="brand-sub">Export console</div>
+            </div>
+          </div>
+
+          <nav id="nav" class="nav" role="tablist">
+            <div class="nav-group">Convert</div>
+            <button class="nav-item active" data-tab="export" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10" /><path d="m7 10 5 5 5-5" /><path d="M4 20h16" /></svg>
+              <span>Export model</span>
+            </button>
+            <button class="nav-item" data-tab="trace" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+              <span>Trace routing</span>
+            </button>
+            <button class="nav-item" data-tab="optimize" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8Z" /><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" /></svg>
+              <span>Optimize all</span>
+            </button>
+
+            <div class="nav-group">Artifacts</div>
+            <button class="nav-item" data-tab="vram" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2" /><path d="M9 9h6v6H9z" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></svg>
+              <span>VRAM list</span>
+            </button>
+            <button class="nav-item" data-tab="usage" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
+              <span>Usage seed</span>
+            </button>
+            <button class="nav-item" data-tab="layer" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /><path d="m3 17.5 9 5 9-5" stroke-opacity=".55" /></svg>
+              <span>Layer order</span>
+            </button>
+
+            <div class="nav-group">Advanced</div>
+            <button class="nav-item" data-tab="correction" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+              <span>Correction</span>
+            </button>
+
+            <div class="nav-group">Help</div>
+            <button class="nav-item" data-tab="guide" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></svg>
+              <span>Guide</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-foot">
+            <div class="env-chip" id="repoChip" title="TokenWing repository in use">
+              <span class="env-dot" id="repoDot"></span>
+              <span class="env-text" id="repoChipText">scanning…</span>
+            </div>
+            <button id="settingsBtn" class="icon-btn" title="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ============ Main ============ -->
+        <main class="main">
+          <div class="pane-wrap">
+            <!-- ===== Export ===== -->
+            <section id="pane-export" class="pane active">
+              <header class="pane-head">
+                <h2>Export model</h2>
+                <p>Turn a GGUF MoE model into a TokenWing file or an experts sidecar. Streamed to disk — low RAM, no GPU needed.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="sourceGguf">Source GGUF file</label>
+                    <div class="field">
+                      <input id="sourceGguf" type="text" list="ggufFiles" placeholder="C:\models\MODEL.gguf" spellcheck="false" />
+                      <button id="pickSource" type="button" class="btn-ghost"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /></svg>Browse</button>
+                    </div>
+                    <p class="help">A single <code>.gguf</code> MoE file, or shard 1 of a split model (<code>NAME-00001-of-N.gguf</code>): the packer converts shard 1 and links the other shards beside the output. Split models with experts outside shard 1 still need merging.</p>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main">
+                    <div class="micro-label">Output format</div>
+                    <div class="tiles">
+                      <label class="tile">
+                        <input type="radio" name="exportMode" value="model" checked />
+                        <span class="tile-title">TokenWing model file</span>
+                        <span class="tile-sub">One self-contained <code>.gguf</code> with artifacts embedded. The engine loads it directly.</span>
+                      </label>
+                      <label class="tile">
+                        <input type="radio" name="exportMode" value="sidecar" />
+                        <span class="tile-title">Experts sidecar</span>
+                        <span class="tile-sub"><code>MODEL.experts</code> + <code>MODEL.experts.json</code> beside the original model.</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="export-model-opts">
+                  <div class="step">
+                    <div class="step-no">3</div>
+                    <div class="step-main">
+                      <label class="micro-label" for="outModel">Output model file</label>
+                      <div class="field">
+                        <input id="outModel" type="text" placeholder="MODEL.tokenwing.gguf" spellcheck="false" />
+                        <button id="pickOutModel" type="button" class="btn-ghost"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>Save as…</button>
+                      </div>
+                      <p class="help">Written as <code>OUT.tmp</code> then renamed — needs free space ≈ model size.</p>
+                    </div>
+                  </div>
+
+                  <details class="disclosure">
+                    <summary>Optional inputs <span class="disc-hint">embed in the model file</span></summary>
+                    <div class="grid2">
+                      <div class="field"><label class="micro-label" for="correction">Correction file</label><div class="field-row"><input id="correction" type="text" placeholder="(none)" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="correction">Browse</button></div></div>
+                      <div class="field"><label class="micro-label" for="vramListFile">VRAM expert list</label><div class="field-row"><input id="vramListFile" type="text" placeholder="(none)" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="vramListFile">Browse</button></div></div>
+                      <div class="field"><label class="micro-label" for="usageSeedFile">Usage seed</label><div class="field-row"><input id="usageSeedFile" type="text" placeholder="(none)" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="usageSeedFile">Browse</button></div></div>
+                      <div class="field"><label class="micro-label" for="layerOrderFile">Layer order JSON</label><div class="field-row"><input id="layerOrderFile" type="text" placeholder="(none)" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="layerOrderFile">Browse</button></div></div>
+                    </div>
+                    <label class="check"><input id="noCheck" type="checkbox" /> Skip post-write verification (faster)</label>
+                  </details>
+                </div>
+
+                <div id="export-sidecar-opts" class="hidden">
+                  <div class="step">
+                    <div class="step-no">3</div>
+                    <div class="step-main">
+                      <label class="micro-label" for="outSidecar">Output base path</label>
+                      <div class="field">
+                        <input id="outSidecar" type="text" placeholder="MODEL.experts" spellcheck="false" />
+                        <button id="pickOutSidecar" type="button" class="btn-ghost"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>Save as…</button>
+                      </div>
+                      <p class="help">Creates <code>MODEL.experts</code> and <code>MODEL.experts.json</code> (v1, aligned, verified).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="runbar">
+                <p class="run-msg" id="exportStatus"></p>
+                <button id="runExport" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Run export</button>
+              </div>
+            </section>
+
+            <!-- ===== Trace ===== -->
+            <section id="pane-trace" class="pane">
+              <header class="pane-head">
+                <h2>Trace routing</h2>
+                <p>Record which experts each MoE layer picks per token. This is an inference run — RAM / VRAM / time apply. Needs a built <code>llama-moe-trace</code>.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="traceModel">Model GGUF</label>
+                    <div class="field">
+                      <input id="traceModel" type="text" list="ggufFiles" placeholder="C:\models\MODEL.gguf" spellcheck="false" />
+                      <button class="pick-file btn-ghost" data-target="traceModel" data-filter="gguf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /></svg>Browse</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="traceOut">Recordings prefix</label>
+                    <div class="field">
+                      <input id="traceOut" type="text" placeholder="recordings/p01" spellcheck="false" />
+                      <button id="pickTraceOut" type="button" class="btn-ghost">Save as…</button>
+                    </div>
+                    <p class="help">Output files are written as <code>&lt;prefix&gt;.*</code>.</p>
+                  </div>
+                </div>
+
+                <details class="disclosure">
+                  <summary>Prompt <span class="disc-hint">file, inline text, or preset</span></summary>
+                  <div class="field"><label class="micro-label" for="tracePromptFile">Prompt file</label><div class="field-row"><input id="tracePromptFile" type="text" placeholder="(none)" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="tracePromptFile">Browse</button></div></div>
+                  <div class="field preset-bar">
+                    <div class="micro-label">Preset corpus <span class="disc-hint">51 prompts · pick fills the inline prompt</span></div>
+                    <div class="field-row">
+                      <select id="presetTopic" title="Topic"></select>
+                      <select id="presetFormat" title="Chat format"></select>
+                    </div>
+                    <div class="field-row">
+                      <select id="presetPick" title="Preset"></select>
+                    </div>
+                    <p class="help" id="presetHint">Presets are rendered in the chosen chat format — add your model's template in Settings if it is not listed.</p>
+                  </div>
+                  <div class="field"><label class="micro-label" for="tracePromptText">Inline prompt</label><textarea id="tracePromptText" rows="3" placeholder="Used when no prompt file is set"></textarea></div>
+                </details>
+
+                <details class="disclosure">
+                  <summary>Engine flags <span class="disc-hint">tokens, context, stream source</span></summary>
+                  <div class="grid3">
+                    <div class="field"><label class="micro-label" for="traceN">Tokens <code>-n</code></label><input id="traceN" type="number" value="512" /></div>
+                    <div class="field"><label class="micro-label" for="traceCtx">Context <code>-c</code></label><input id="traceCtx" type="number" value="4096" /></div>
+                    <div class="field"><label class="micro-label" for="traceBatch">Batch <code>-b</code></label><input id="traceBatch" type="number" value="512" /></div>
+                  </div>
+                  <div class="field"><label class="micro-label" for="traceMoeStream">Streamed experts <code>--moe-stream</code></label><input id="traceMoeStream" type="text" placeholder="MODEL.experts.json, or the model for large models" spellcheck="false" /></div>
+                  <div class="field"><label class="micro-label" for="traceBin">llama-moe-trace binary</label><div class="field-row"><input id="traceBin" type="text" placeholder="auto-detect in build\bin*" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="traceBin">Browse</button></div></div>
+                  <div class="field"><label class="micro-label" for="traceExtra">Extra args</label><input id="traceExtra" type="text" value="--no-warmup" spellcheck="false" /></div>
+                </details>
+              </div>
+
+              <div class="runbar">
+                <p class="run-msg" id="traceStatus"></p>
+                <button id="runBatchPresets" class="btn-run btn-ghost" type="button" title="Trace every preset of the selected topic, one recording each (prefix-p01 …)">Batch presets</button>
+                <button id="runTrace" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Run trace</button>
+              </div>
+            </section>
+
+            <!-- ===== Optimize all ===== -->
+            <section id="pane-optimize" class="pane">
+              <header class="pane-head">
+                <h2>Optimize all</h2>
+                <p>One button for the whole walkthrough: export the streaming file, record prompts, build all three artifacts, re-export with them embedded, and hand you the run command.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="optSource">Source GGUF</label>
+                    <div class="field">
+                      <input id="optSource" type="text" list="ggufFiles" placeholder="C:\models\MODEL.gguf" spellcheck="false" />
+                      <button class="pick-file btn-ghost" data-target="optSource" data-filter="gguf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /></svg>Browse</button>
+                    </div>
+                    <p class="help">A TokenWing file is already the streaming file: <b>no export runs</b> — artifacts are written beside it under the names the engine reads, and <code>run-optimized.cmd</code> points at those files. An existing <code>NAME.tokenwing.gguf</code> beside a base GGUF is reused the same way when it is newer than the source; only when there is no usable TokenWing file is the base exported and then re-exported with the artifacts embedded.</p>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main">
+                    <div class="micro-label">Prompts &amp; format</div>
+                    <div class="field">
+                      <select id="optPromptSource" title="Prompt source">
+                        <option value="presets">Preset corpus (all of the selected topic)</option>
+                        <option value="folder">Folder of .txt prompt files</option>
+                      </select>
+                    </div>
+                    <div class="grid3">
+                      <div class="field"><label class="micro-label" for="optChatFormat">Chat format</label><select id="optChatFormat" title="Chat format"></select></div>
+                      <div class="field"><label class="micro-label" for="optTopic">Preset topic</label><select id="optTopic" title="Preset topic"></select></div>
+                      <div class="field"><label class="micro-label" for="optCount">Max prompts</label><input id="optCount" type="number" value="24" min="1" max="200" /></div>
+                    </div>
+                    <div class="field"><label class="micro-label" for="optCtx">Context length <code>-c</code></label><input id="optCtx" type="number" min="128" max="131072" placeholder="(default — omit -c)" /></div>
+                    <div class="field" id="optPromptDirRow"><label class="micro-label" for="optPromptDir">Prompt folder</label><div class="field-row"><input id="optPromptDir" type="text" placeholder="C:\prompts" spellcheck="false" /><button id="pickOptPromptDir" class="btn-ghost tiny" type="button">Browse…</button></div></div>
+                    <p class="help">Topic: <code>All topics</code> uses the whole corpus. Prompts are limited to <i>Max prompts</i> recordings to keep the run bounded. Folder mode traces every <code>.txt</code> file. Context length is written into <code>run-optimized.cmd</code> and shown by <i>Preview plan</i>. Leave it empty to use a safe default of <code>-c 4096</code> (models with a huge default context otherwise run out of VRAM); a launcher such as runmyai can still override it, or type a value here.</p>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">3</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="optOutDir">Output folder</label>
+                    <div class="field"><input id="optOutDir" type="text" placeholder="(same folder as the model)" spellcheck="false" /><button id="pickOptOutDir" class="btn-ghost" type="button">Browse…</button></div>
+                    <p class="help">Files are named from the model: <code>NAME.vram-experts.json</code>, <code>NAME.usage-seed.json</code>, <code>NAME.layer-order.json</code>, <code>run-optimized.cmd</code>, and (only from a base GGUF) <code>NAME.tokenwing+artifacts.gguf</code>. With a TokenWing source the JSONs are placed beside the model file under the names the engine reads automatically.</p>
+                  </div>
+                </div>
+
+                <details class="disclosure">
+                  <summary>Options <span class="disc-hint">model info, correction</span></summary>
+                  <div class="field"><p class="help" id="optInfo">Model info: not inspected yet. The pipeline inspects the GGUF before tracing to fill in the architecture and MoE layer list.</p><button id="optInspectBtn" class="btn-ghost tiny" type="button">Inspect selected model</button></div>
+                  <div class="field"><label class="check"><input id="optSkipExport" type="checkbox" /> Skip export: use an existing TokenWing file (no base or re-export)</label></div>
+                  <div class="field" id="optExistingTwRow"><label class="micro-label" for="optExistingTw">Existing TokenWing file</label><div class="field-row"><input id="optExistingTw" type="text" placeholder="C:\models\MODEL.tokenwing.gguf" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="optExistingTw" data-filter="gguf">Browse</button></div><p class="help small">Leave empty to use the auto-detected <code>NAME.tokenwing.gguf</code> beside the source. Artifacts are written beside this file and referenced by the run script.</p></div>
+                  <div class="field"><label class="check"><input id="optResume" type="checkbox" /> Resume: skip prompts that already have a <code>.bin</code> + <code>.json</code> recording</label></div>
+                  <div class="field"><label class="check"><input id="optCorrection" type="checkbox" /> Also train a correction and attach it to the run (slow, offline)</label></div>
+                  <p class="help small">Correction needs its own recordings with router logits; it adds a recording pass per prompt and a CPU training step at the end. The trained file is embedded in the re-exported model, or written beside an existing TokenWing file and referenced by the run script. Leave it off for the first run.</p>
+                </details>
+              </div>
+
+              <pre id="optPlan" class="opt-plan" hidden></pre>
+
+              <div class="runbar">
+                <p class="run-msg" id="optStatus"></p>
+                <button id="previewOptimize" class="btn-run btn-ghost" type="button" title="Show derived paths and the commands that will run, without starting anything">Preview plan</button>
+                <button id="revealOutput" class="btn-run btn-ghost" type="button" title="Open the generated files in File Explorer" disabled>Reveal output</button>
+                <button id="runOptimize" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Run all</button>
+              </div>
+            </section>
+
+            <!-- ===== VRAM list ===== -->
+            <section id="pane-vram" class="pane">
+              <header class="pane-head">
+                <h2>VRAM expert list</h2>
+                <p>Rank each layer's experts by how often replies pick them (most first). Feeds <code>--moe-stream-vram-experts-file</code>, or embed in a TokenWing model.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="vramRecs">Recording prefixes — one per line</label>
+                    <textarea id="vramRecs" rows="4" placeholder="recordings/p01&#10;recordings/p02" spellcheck="false"></textarea>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="vramOut">Output JSON</label>
+                    <div class="field">
+                      <input id="vramOut" type="text" placeholder="MODEL.vram-experts.json" spellcheck="false" />
+                      <button id="pickVramOut" type="button" class="btn-ghost">Save as…</button>
+                    </div>
+                  </div>
+                </div>
+                <details class="disclosure">
+                  <summary>Options</summary>
+                  <div class="field w140"><label class="micro-label" for="vramTop">Top experts per layer</label><input id="vramTop" type="number" value="64" /></div>
+                </details>
+              </div>
+
+              <div class="runbar">
+                <p class="run-msg" id="vramStatus"></p>
+                <button id="runVram" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Generate list</button>
+              </div>
+            </section>
+
+            <!-- ===== Usage seed ===== -->
+            <section id="pane-usage" class="pane">
+              <header class="pane-head">
+                <h2>Usage seed</h2>
+                <p>Counts picks per expert per MoE layer, for <code>--moe-stream-idle-load</code>. Place as <code>&lt;name&gt;.usage-seed.json</code> beside the experts/model, or embed.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="usageRecs">Recording prefixes — one per line</label>
+                    <textarea id="usageRecs" rows="4" placeholder="recordings/p01&#10;recordings/p02" spellcheck="false"></textarea>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="usageOut">Output JSON</label>
+                    <div class="field">
+                      <input id="usageOut" type="text" placeholder="MODEL.experts.usage-seed.json" spellcheck="false" />
+                      <button id="pickUsageOut" type="button" class="btn-ghost">Save as…</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="runbar">
+                <p class="run-msg" id="usageStatus"></p>
+                <button id="runUsage" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Generate seed</button>
+              </div>
+            </section>
+
+            <!-- ===== Layer order ===== -->
+            <section id="pane-layer" class="pane">
+              <header class="pane-head">
+                <h2>Layer order</h2>
+                <p>Orders streamed layers for whole-layer VRAM placement (most-waited-on first). Without it, non-Ling models default to shallowest-first.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="layerOrderText">Streamed layers — most-waited-on first</label>
+                    <textarea id="layerOrderText" rows="3" placeholder="10, 3, 7, …" spellcheck="false"></textarea>
+                    <p class="help">Comma or space separated layer indexes.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main grid2">
+                    <div class="field"><label class="micro-label" for="layerArch">Architecture</label><input id="layerArch" type="text" placeholder="must match the model, e.g. flint" spellcheck="false" /></div>
+                    <div class="field"><label class="micro-label" for="layerOut">Output JSON</label><div class="field-row"><input id="layerOut" type="text" placeholder="MODEL.experts.layer-order.json" spellcheck="false" /><button id="pickLayerOut" type="button" class="btn-ghost tiny">Save as…</button></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="runbar">
+                <p class="run-msg" id="layerStatus"></p>
+                <button id="runLayer" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Write JSON</button>
+              </div>
+            </section>
+
+            <!-- ===== Correction ===== -->
+            <section id="pane-correction" class="pane">
+              <header class="pane-head">
+                <h2>Router-guess correction</h2>
+                <p>Offline training of a correction for the router's guess. Needs recordings prepared with <code>--moe-stream-record</code>, <code>--moe-stream-pred-input</code>, <code>--moe-stream-pred-input-every 1</code> and <code>MOE_STREAM_TEST_REC_RLOGITS=1</code>.</p>
+              </header>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-main">
+                    <label class="micro-label" for="corrAction">Tool</label>
+                    <select id="corrAction">
+                      <option value="make">make_correction.py — train &amp; write</option>
+                      <option value="check_reproduce">check_correction.py — reproduce</option>
+                      <option value="check_selftest">check_correction.py — selftest</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-main">
+                    <div class="micro-label">Inputs</div>
+                    <div class="grid2">
+                      <div class="field"><label class="micro-label" for="corrModel">Model <code>--model</code></label><div class="field-row"><input id="corrModel" type="text" list="ggufFiles" placeholder="MODEL.gguf" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="corrModel">Browse</button></div></div>
+                      <div class="field"><label class="micro-label" for="corrTrain">Train list <code>--train</code></label><div class="field-row"><input id="corrTrain" type="text" placeholder="recordings/train.txt" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="corrTrain">Browse</button></div></div>
+                      <div class="field"><label class="micro-label" for="corrKinds">Kinds <code>--kinds</code></label><div class="field-row"><input id="corrKinds" type="text" placeholder="kinds.json" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="corrKinds">Browse</button></div></div>
+                      <div class="field"><label class="micro-label" for="corrOut">Output <code>--out</code></label><div class="field-row"><input id="corrOut" type="text" placeholder="correction.bin" spellcheck="false" /><button id="pickCorrOut" type="button" class="btn-ghost tiny">Save as…</button></div></div>
+                    </div>
+                    <p class="help">For <b>make</b>, all four are required.</p>
+                  </div>
+                </div>
+
+                <details class="disclosure">
+                  <summary>Options</summary>
+                  <div class="grid2">
+                    <div class="field"><label class="micro-label" for="corrOutAll">Out-all <code>--out-all</code></label><div class="field-row"><input id="corrOutAll" type="text" placeholder="(optional)" spellcheck="false" /><button id="pickCorrOutAll" type="button" class="btn-ghost tiny">Save as…</button></div></div>
+                    <div class="field"><label class="micro-label" for="corrPairs">Pairs <code>--pairs</code></label><div class="field-row"><input id="corrPairs" type="text" placeholder="(optional lean pairs file)" spellcheck="false" /><button class="pick-file btn-ghost tiny" data-target="corrPairs">Browse</button></div></div>
+                    <div class="field"><label class="micro-label" for="corrWork">Work dir <code>--work</code></label><div class="field-row"><input id="corrWork" type="text" placeholder="(optional, resumable)" spellcheck="false" /><button class="pick-dir btn-ghost tiny" data-target="corrWork">Browse…</button></div></div>
+                    <div class="field w140"><label class="micro-label" for="corrGroup">Group <code>--group</code></label><input id="corrGroup" type="number" value="2" /></div>
+                  </div>
+                  <div class="field"><label class="micro-label" for="corrExtra">Extra args</label><input id="corrExtra" type="text" placeholder="e.g. required args for check reproduce" spellcheck="false" /></div>
+                </details>
+              </div>
+
+              <div class="runbar">
+                <p class="run-msg" id="correctionStatus"></p>
+                <button id="runCorrection" class="btn-run" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Run tool</button>
+              </div>
+            </section>
+
+            <!-- ===== Guide ===== -->
+            <section id="pane-guide" class="pane">
+              <header class="pane-head">
+                <h2>Guide</h2>
+                <p>This console wraps the scripts in <code>tokenwing-tools/</code> and the <code>llama-moe-trace</code> binary. Every task runs as a child process and streams its output to the console at the bottom; <b>Cancel</b> stops the running task.</p>
+              </header>
+
+              <div class="guide">
+                <div class="callout">
+                  <b>Two kinds of work.</b> <b>Packaging</b> (Export, VRAM list, Usage seed, Layer order) is CPU + disk only — data is streamed in chunks, so even a 70&nbsp;GB model needs little RAM, and no GPU is involved. <b>Inference</b> (Trace, Correction) runs the model — RAM, VRAM and time scale with model size.
+                </div>
+
+                <div class="guide-card">
+                  <h3>Recommended workflow</h3>
+                  <ol>
+                    <li><b>Export model</b> → <i>Experts sidecar</i>: creates <code>MODEL.experts</code> + <code>MODEL.experts.json</code> and verifies them byte-for-byte.</li>
+                    <li><b>Trace routing</b>: record several varied prompts (<code>recordings/p01</code>, <code>p02</code>, …) in the model's own chat format — or press <b>Batch presets</b> to record the whole preset corpus in one go. The counts are only as good as the text; finished recordings are added to the VRAM list and Usage seed inputs for you.</li>
+                    <li><b>VRAM list</b> and <b>Usage seed</b> from those recordings.</li>
+                    <li><b>Layer order</b> (optional) if you want whole-layer VRAM placement in a specific order.</li>
+                    <li><b>Export model</b> → <i>TokenWing model file</i>: embeds the artifacts so the engine streams from one file (<code>--moe-stream model</code>).</li>
+                    <li>Run with <code>llama-completion</code> / <code>llama-server</code> and the <code>--moe-stream*</code> flags — every flag is in <code>docs/settings.md</code>.</li>
+                  </ol>
+                </div>
+
+                <div class="guide-card">
+                  <h3>One-click optimization</h3>
+                  <p><b>Optimize all</b> automates the walkthrough below. Give it a source GGUF, choose prompts and a chat format, set an output folder, and press <i>Run all</i>. The pipeline inspects the model with <code>expert_index.py</code> (architecture, MoE layers, experts per layer), exports the streaming file if needed, traces every selected prompt with <code>--moe-stream model</code>, builds the VRAM list, usage seed and layer order from those recordings, re-exports with all three embedded, and writes <code>run-optimized.cmd</code> with the final server command. Every step is logged; <b>Cancel</b> stops the whole pipeline. If you tick <i>Also train and embed a correction</i>, it adds a special recording pass per prompt (router logits included), writes the train list and the kinds map from the prompt topics, trains the correction and embeds that too — this is the slow, optional last step.</p>
+                  <p><b>Prompts &amp; format.</b> Choose <i>Preset corpus</i> (all presets of a topic, up to <i>Max prompts</i>) or <i>Folder of .txt prompts</i>. The <b>chat format</b> selector applies <code>&lt;role&gt;…</code> (the test models), LFM2.5's ChatML reasoning format, or plain ChatML to every preset before tracing, so batch tracing works for LFM2.5 as-is. <b>DeepSeek V4.1</b> (DeepSeek-V4.1-Flash-1017) has a built-in wrapper too — text-only, thinking mode, effort 75, in the model's <code>&lt;｜System｜&gt;</code>/<code>&lt;｜User｜&gt;</code>/<code>&lt;｜Assistant｜&gt;</code> format; BOS is left to llama.cpp. You can also add <b>your own template</b> in Settings and it appears here. The topic and format selectors stay in sync with the Trace page.</p>
+                  <p>Output files are named from the model: <code>recordings/p01…</code>, VRAM/usage/layer-order JSONs, <code>run-optimized.cmd</code>, and — only when starting from a base GGUF — <code>NAME.tokenwing.gguf</code> plus <code>NAME.tokenwing+artifacts.gguf</code>. Pointing it at an existing <b>TokenWing file skips both exports</b>, and a TokenWing file beside a base GGUF is reused when it is newer than the source: the pipeline traces that file, writes the artifacts beside it under the names the engine reads (<code>&lt;model&gt;.usage-seed.json</code>, <code>&lt;model&gt;.layer-order.json</code>, …), and the run script references those files directly instead of embedding them. Set <b>Context length</b> (<code>-c</code>) to the size you want the final server to use; it is written into <code>run-optimized.cmd</code> and shown in the preview. Leave it empty to use a safe <code>-c 4096</code> — omitting <code>-c</code> on a model with a huge default context (e.g. DeepSeek V4.1's 1M) makes the engine allocate oversized compute buffers and run out of VRAM; a launcher such as runmyai can still override the flag. Before committing, press <b>Preview plan</b> to see every derived path and the exact run command without starting anything. Tick <b>Resume</b> to skip prompts that already have a <code>.bin</code> + <code>.json</code> recording (useful after a failed run). After the artifacts are written, the pipeline loads the model once with all artifact flags for a one-token <b>verify</b> step, then <b>Reveal output</b> opens the generated files in File Explorer. The manual steps below are still there when you want control over any one of them.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Fully optimized model — full walkthrough</h3>
+                  <p>This is the whole path from a plain GGUF to a single file that streams fast. Steps 1–6 are the ones worth doing for every model; 7–8 are optional. All of it runs from this GUI — the console at the bottom shows the exact commands and their output.</p>
+                  <ol>
+                    <li><b>Prepare prompts in the model's own chat format.</b> <code>llama-moe-trace</code> tokenises the prompt as-is — no chat template is applied. Use 10–30 varied prompts (everyday chat, maths, code, structured JSON, creative writing) with <i>-n</i> 256–512 so there are real reply tokens: the VRAM list ignores prompt tokens. The 51 bundled presets are written in the <code>&lt;role&gt;…</code> format of the repository's test models — they are only correct for models using that template. Write prompt files in your model's format until a matching wrapper is available. Example for <b>LFM2.5</b> (ChatML-like, reasoning — the reply begins with <code>&lt;think&gt;</code>):
+                      <pre><code>&lt;|im_start|&gt;system
+You are a helpful assistant trained by Liquid AI.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+Explain what a mixture-of-experts model is in three sentences.&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+&lt;think&gt;</code></pre>
+                      Do not write <code>&lt;|startoftext|&gt;</code> at the start: llama.cpp adds the model's BOS token when it tokenises, and an explicit one gives two BOS tokens.
+                    </li>
+                    <li><b>Export the base TokenWing file</b> (Export model → TokenWing model file): source = your GGUF, output = <code>MODEL.tokenwing.gguf</code>, optional inputs left empty. This only aligns tensors and adds checksums — low RAM, no GPU, about a minute for a 13.5 GB model, with a full read-back check. Keep this file; each later step records or embeds data, never modifies the tensors.</li>
+                    <li><b>Trace one recording per prompt</b> (Trace routing): Model GGUF = the TokenWing file, Recordings prefix = <code>rec/p01</code>, <code>p02</code>, …; streamed experts = the literal word <code>model</code> so the streamed layers are recorded too. Press <i>Run trace</i> once per prompt. Batch presets does the same for the whole topic (prefixes <code>-p01 … -pNN</code>) when the preset format matches your model. Each finished recording is appended to both artifact panes automatically. For correction training, <b>Optimize all</b> adds <code>--moe-stream-record</code>, <code>--moe-stream-pred-input</code> and <code>MOE_STREAM_TEST_REC_RLOGITS=1</code> to each trace — plain <i>Run trace</i> does not, so its recordings cannot train a correction. If a model does not fit in RAM, leave <i>Streamed experts</i> set to <code>model</code> and lower <i>-c</i>/<i>-b</i>.</li>
+                    <li><b>VRAM expert list</b> (VRAM list): prefixes are already there; output <code>MODEL.vram-experts.json</code>, <i>Top</i> = the model's experts per layer (e.g. 64 for LFM2.5-24B-A2B), <i>Generate list</i>. This ranks experts by how often <i>replies</i> picked them; it is what lets the engine keep hot experts in VRAM with <code>--moe-stream-vram-experts</code>.</li>
+                    <li><b>Usage seed</b> (Usage seed): same prefixes; output <code>MODEL.usage-seed.json</code>, <i>Generate seed</i>. Counts picks over prompt + reply; the engine uses it to preload idle RAM slots (<code>--moe-stream-idle-load 1</code>) so the first request does not start cold, and records its own live table afterwards.</li>
+                    <li><b>Layer order</b> (Layer order, optional but do it): arch = exact architecture name from your export log (e.g. <code>lfm2moe</code>), streamed layers = comma-separated indices of every MoE layer (LFM2.5-24B-A2B has 38, the first two blocks are dense → <code>2,3,…,39</code>), output <code>MODEL.layer-order.json</code>, <i>Write JSON</i>. Only Ling has a built-in order; without this file other models get shallowest-first with a warning, and <code>--moe-stream-gpu-layers-mode hot</code> cannot rank layers properly.</li>
+                    <li><b>Re-export with the artifacts attached</b> (Export model → TokenWing model file): same source GGUF, a <b>new</b> output path (e.g. <code>MODEL.tokenwing+artifacts.gguf</code>), and under <i>Optional inputs</i> pick the VRAM list, usage seed and layer order JSONs from steps 4–6. The verified copy can be thrown away only after the new one passes its read-back check — it is the single file you will run.</li>
+                    <li><b>Run the optimized file:</b>
+                      <pre><code>llama-server -m MODEL.tokenwing+artifacts.gguf --moe-stream model \
+  --moe-stream-vram-experts-file model --moe-stream-vram-experts 8 \
+  --moe-stream-idle-load 1 --moe-stream-gpu-layers-mode hot -c 4096</code></pre>
+                      Start <code>--moe-stream-vram-experts</code> at 4–8 and raise it until VRAM stops fitting (it changes the rounding of those experts, so compare quality if you push it). <code>--moe-stream-plan-only</code> prints slots, pool RAM and streamed layers before loading anything; <code>--moe-stream-verify</code> is on by default and checks one expert per streamed layer at the first token. Plain llama.cpp still opens the file without <code>--moe-stream</code>.</li>
+                  </ol>
+                  <p><b>Optional step 9 — correction.</b> Trains a fix for the router's next-layer guess. It needs its own recordings made with <code>--moe-stream-record DIR --moe-stream-pred-input DIR.pi --moe-stream-pred-input-every 1</code> and <code>MOE_STREAM_TEST_REC_RLOGITS=1</code> (put them in <i>Engine flags → Extra args</i> and set the environment variable for the trace process). Then in Correction → <i>make_correction.py</i>: Model = the GGUF, Train list = a text file with one recording directory per line (its order defines the cross-validation folds), Kinds = a JSON map of recording names to <code>math</code>, <code>code</code>, <code>chat</code>, <code>json</code> or <code>story</code> (pairs are only written if they help every kind), Output = the <code>.bin</code>. Re-export with <i>Correction file</i> attached and run with <code>--moe-stream-correction model --moe-stream-pred-shared 1</code>. <i>check_correction.py</i> can reproduce or self-test the result. This is CPU-only offline training and takes much longer than tracing — do it last, after steps 1–8 are giving you the expected speed.</p>
+                  <p><b>LFM2.5-24B-A2B-Q4_0, concretely:</b> arch <code>lfm2moe</code>, 428 tensors, 38 MoE layers × 64 experts. Export produced a 13.58 GB file and passed verification in ~60 s. Use ChatML prompts (above), <i>Top 64</i> for the VRAM list, layer order <code>2..39</code> (the first two blocks are dense), and start with 8 VRAM experts. Compare a streamed run against a plain run with <code>tokenwing-tools/testing/compare.py</code> before trusting a new setting — same text, KLD and top-1 agreement are the yardstick.</p>
+                  <p><b>DeepSeek-V4.1-Flash-1017, concretely:</b> pick <i>DeepSeek V4.1</i> as the chat format and the presets render in the model's own encoding (text-only, thinking mode, effort 75). llama.cpp adds BOS, so the wrapper does not emit <code>&lt;｜begin▁of▁sentence｜&gt;</code>. If the GGUF's embedded template is rejected by llama.cpp's Jinja engine, pass a rewritten template with <code>--chat-template-file</code> when serving; tracing does not need it because the prompt is tokenised as-is. Let <i>Inspect</i> fill arch and layer order rather than guessing them.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Export model</h3>
+                  <p><span class="tag ok">low RAM · no GPU</span></p>
+                  <p><b>Sidecar mode</b> runs <code>expert_index.py</code> (reads the GGUF header, maps every expert slice), then <code>expert_repack.py</code> (writes each expert in a block starting on a 4096-byte boundary, no requantization), then <code>verify_sidecar.py</code> (compares a sample byte-for-byte with the source). Output is about as large as the model's routed experts — keep it on the drive the model streams from.</p>
+                  <p><b>TokenWing model file mode</b> runs <code>make_model_file.py</code>: the same GGUF with every tensor aligned to 4096 bytes, a <code>tokenwing.format</code> key, per-layer expert checksums, and optionally the correction, VRAM list, usage seed and layer order appended. Written as <code>OUT.tmp</code> then renamed; read back and compared with the source unless you tick <i>Skip post-write verification</i>. Plain llama.cpp still opens the result like the original.</p>
+                  <p>A <b>split GGUF</b> is supported when all routed experts are in shard 1 (e.g. DeepSeek-V4.1, where later shards hold the engram table): pick <code>NAME-00001-of-N.gguf</code> as the source and the GUI suggests a matching output name — the other shards are linked beside it. Models with experts in later shards still need merging with <code>llama-gguf-split --merge</code>. Expert slices must be a multiple of 4096 bytes (512-byte slices are read through a copy).</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Trace routing</h3>
+                  <p><span class="tag gpu">inference workload</span></p>
+                  <p>Runs <code>llama-moe-trace</code> on a prompt and records which experts each MoE layer picks for every token. Writes <code>&lt;prefix&gt;.bin</code> (int32 <code>[tokens][layers][experts]</code>) and <code>&lt;prefix&gt;.json</code> (layers, expert counts, how many tokens were prompt).</p>
+                  <p>Use many varied prompts — <code>tokenwing-tools/testing/prompts/</code> has twelve examples in <code>&lt;role&gt;…</code> form, and this page bundles a <b>51-prompt preset corpus</b> across twelve topics (casual, teaching, math, code, creative, structured output, language, science, history, lifestyle, business, analysis) — pick one under <i>Prompt</i> to fill the inline prompt, or press <b>Batch presets</b> beside <i>Run trace</i> to record every preset of the selected topic as <code>&lt;prefix&gt;-p01 … -pNN</code> (cancel stops the batch). The trace tool tokenises the prompt as-is, so presets use the test models' <code>&lt;role&gt;</code> format; adapt the wrapper for other chat templates. For a model larger than RAM, set <i>Streamed experts</i> (<code>--moe-stream MODEL.experts.json</code>) so streamed layers are recorded too. The binary is auto-detected under <code>build\bin*</code>; override it under <i>Engine flags</i>.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>VRAM list</h3>
+                  <p><span class="tag ok">low RAM · no GPU</span></p>
+                  <p>Runs <code>make_vram_list.py</code>: ranks each layer's experts by how often <b>replies</b> picked them (prompt tokens are not counted), keeps the top N per layer. The JSON feeds <code>--moe-stream-vram-experts-file</code>, or gets embedded in a TokenWing model file. Recordings from different models are refused.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Usage seed</h3>
+                  <p><span class="tag ok">low RAM · no GPU</span></p>
+                  <p>Runs <code>make_usage_seed.py</code>: counts picks per expert per layer over prompts <i>and</i> replies, for <code>--moe-stream-idle-load 1</code>. The file must be named <code>&lt;experts&gt;.usage-seed.json</code> (e.g. <code>MODEL.experts.usage-seed.json</code>) and sit next to the experts file; the engine stops reading it once its own <code>MODEL.experts.usage.json</code> exists.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Layer order</h3>
+                  <p><span class="tag ok">low RAM · no GPU</span></p>
+                  <p>Writes <code>MODEL.experts.layer-order.json</code>: <code>{"format": "tokenwing layer order v1", "arch": "…", "order": [10, 3, 7]}</code> — streamed layers, the one a token waits on most first. <code>arch</code> must equal the model's architecture name. No tool in <code>tokenwing-tools/</code> generates this file, so it is written here. Without it, only Ling has a built-in order; other models fall back to shallowest-first with a warning.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Correction</h3>
+                  <p><span class="tag gpu">inference · offline training</span></p>
+                  <p><code>make_correction.py</code> trains a correction of the router's guess from recordings prepared with <code>--moe-stream-record</code>, <code>--moe-stream-pred-input</code>, <code>--moe-stream-pred-input-every 1</code> and <code>MOE_STREAM_TEST_REC_RLOGITS=1</code>. <code>check_correction.py</code> reproduces or self-tests a trained correction. Embed the finished <code>.bin</code> via <i>Export model → Correction file</i>.</p>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Settings & environment</h3>
+                  <ul>
+                    <li><b>Repo root</b> must contain <code>tokenwing-tools/</code> — auto-detected, or pick it in Settings.</li>
+                    <li><b>Python 3</b> on PATH (or point Python executable at it).</li>
+                    <li><b>llama-moe-trace</b> must be built (see <code>docs/building.md</code>) for tracing.</li>
+                    <li><b>Check environment</b> in Settings verifies repo root, Python and the trace binary before you run anything.</li>
+                    <li><b>Custom chat formats</b>: add your model's template in Settings with <code>[PREFIX]</code>, <code>[SYSTEM]</code>, <code>[USER]</code>, <code>[ASSISTANT]</code> and <code>[GEN]</code> blocks; <code>{text}</code> is the message and <code>[GEN]</code> is where the reply starts. It then appears in both format selectors and renders every preset, including multi-turn ones.</li>
+                    <li><b>Cancel</b> terminates the whole child process tree.</li>
+                    <li><b>Ctrl+Enter</b> runs the page you are on; Run buttons stay disabled until required fields are filled.</li>
+                    <li><b>Fields are remembered</b> between launches — paths, prompts and flags you typed come back next time.</li>
+                    <li>The log console collapses; <i>Save</i> writes the log to a file.</li>
+                  </ul>
+                </div>
+
+                <div class="guide-card">
+                  <h3>Where this comes from</h3>
+                  <ul>
+                    <li><code>docs/adding-a-model.md</code> — the full conversion walkthrough these pages wrap.</li>
+                    <li><code>docs/settings.md</code> — every engine flag, including the <code>--moe-stream*</code> ones.</li>
+                    <li><code>docs/how-it-works.md</code> — streaming and VRAM placement.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <!-- ============ Console ============ -->
+      <footer class="console" id="console">
+        <div class="console-head">
+          <button id="consoleToggle" class="icon-btn tiny" title="Collapse / expand log">
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6" /></svg>
+          </button>
+          <span class="pill" id="status"><span class="dot"></span><span id="statusText">idle</span></span>
+          <span class="console-task" id="taskLabel"></span>
+          <span class="console-time" id="elapsed"></span>
+          <span class="spacer"></span>
+          <button id="cancelBtn" class="btn-danger" type="button" disabled>
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>Cancel
+          </button>
+          <button id="clearBtn" class="icon-btn tiny" title="Clear log">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></svg>
+          </button>
+          <button id="logToFile" class="icon-btn tiny" title="Save log to file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>
+          </button>
+        </div>
+        <div class="console-body" id="consoleBody">
+          <div id="log" class="log"></div>
+        </div>
+      </footer>
+
+      <!-- ============ Settings drawer ============ -->
+      <div id="settingsOverlay" class="overlay"></div>
+      <aside id="settingsDrawer" class="drawer">
+        <div class="drawer-head">
+          <h3>Settings</h3>
+          <button id="closeSettings" class="icon-btn tiny" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+        </div>
+        <div class="field"><label class="micro-label" for="repoRoot">TokenWing repo root</label>
+          <div class="field-row"><input id="repoRoot" type="text" placeholder="auto-detect" spellcheck="false" /><button id="pickRepo" type="button" class="btn-ghost tiny">Browse…</button></div>
+          <p class="help">Must contain <code>tokenwing-tools/</code>.</p>
+        </div>
+        <div class="field"><label class="micro-label" for="pythonExe">Python executable</label>
+          <input id="pythonExe" type="text" value="python" spellcheck="false" />
+        </div>
+        <button id="detectRepoBtn" class="btn-ghost wide" type="button">Auto-detect repo root</button>
+        <button id="envCheckBtn" class="btn-ghost wide" type="button">Check environment</button>
+        <div id="envResult" class="env-result" hidden></div>
+        <div class="field cf-editor">
+          <div class="micro-label">Custom chat formats</div>
+          <p class="help small">Define a template here and it appears in both format selectors. Blocks: <code>[PREFIX]</code>, <code>[SYSTEM]</code>, <code>[USER]</code>, <code>[ASSISTANT]</code>, <code>[GEN]</code>. <code>{text}</code> inside a block is that message's text; <code>[GEN]</code> is where generation starts (the final open assistant turn).</p>
+          <div id="customFormats"></div>
+          <button id="addCustomFormat" class="btn-ghost tiny" type="button">+ Add custom format</button>
+        </div>
+        <p class="help small">Conversion and packaging are streamed (low RAM, no VRAM). Tracing and correction are inference / offline-training workloads — RAM and VRAM apply.</p>
+      </aside>
+
+      <div id="toastRoot" class="toast"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
